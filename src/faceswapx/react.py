@@ -98,8 +98,11 @@ def _apply_blur(
         use_minimal_area=False
     )
     face_mask_arr = cv2.blur(face_mask_arr, (12, 12))
-
     larger_mask = cv2.resize(face_mask_arr, dsize=(face.width, face.height))
+    # Convert mask to 3 channels
+    if len(larger_mask.shape) == 2:
+        larger_mask = cv2.cvtColor(larger_mask, cv2.COLOR_GRAY2BGR)
+
     entire_mask_image = np.zeros_like(np.array(target_img))
     entire_mask_image[face.top: face.bottom, face.left: face.right] = larger_mask
     # entire_mask_image_pil = Image.fromarray(entire_mask_image).convert('L')

@@ -352,6 +352,10 @@ Please ensure you have obtained all necessary consents from individuals appearin
 
 Users of this software assume full responsibility for understanding and complying with all applicable laws and regulations in their jurisdiction. Any misuse of the software is solely the responsibility of the user.
 
+- Content Filtering
+
+The software includes an NSFW filter that is enabled by default. Additional safeguards against abusive use are under development and are not yet fully implemented. Users must not circumvent available safeguards and are responsible for their use of the software. To the extent permitted by applicable law, the developer(s) disclaim liability arising from users' circumvention of safeguards or misuse of the software.
+
 - No Liability
 
 The developer(s) will not be held liable for any damages, claims, or legal actions arising from the misuse of this software. By using this software, you agree to indemnify and hold harmless the developer(s) from any resulting liability.

@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=75.6.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reactorlib"
+version = "0.1.dev0"
+description = "Simple library based on sd-webui-reactor implementation"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = { text = "GPLv3" }
+authors = [
+    { name = "Michal Cokina", email = "mikecokina@gmail.com" },
+]
+keywords = [
+    "face swap",
+    "artificial intelligence",
+    "image processing",
+    "computer vision",
+    "deep learning",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    "basicsr==1.4.2",
+    "facexlib==0.3.0",
+    "insightface==0.7.3",
+    "numpy==1.26.4",
+    "onnx>=1.14.0,<=1.17.0",
+    "onnxruntime>=1.16.3,<=1.22.0",
+    "onnxruntime-gpu>=1.16.3,<=1.22.0",
+    "opencv-python>=4.7.0.72,<=4.8.1.78",
+    "Pillow>=10.0.1,<=10.4.0",
+    "spandrel==0.2.2",
+    "torch>=2.1.0,<=2.3.1",
+    "torchvision>=0.16.0,<=0.18.1",
+    "scikit-image>=0.25.0",
+    "tqdm>=4.67.1",
+    "requests>=2.32.3",
+    "setuptools~=75.6.0",
+    "nudenet==3.4.2",
+]
+
+[project.optional-dependencies]
+dev = []
+test = []
+
+[project.urls]
+Homepage = "https://github.com/mikecokina/reactor-lib"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["faceswapx.scripts", "faceswapx.scripts.*"]
+
+[tool.setuptools.package-data]
+faceswapx = [
+    "conf/logging_schemas/*.json",
+    "reswapper/emap.npy",
+    "ui/requirements.txt",
+]

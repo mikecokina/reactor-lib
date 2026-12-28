@@ -1,8 +1,8 @@
 import numpy as np
 from nudenet import NudeDetector
 
-from .conf.settings import settings
-from .shared import SingletonBase, SharedModelKeyMixin
+from faceswapx.conf.settings import settings
+from faceswapx.shared import SingletonBase, SharedModelKeyMixin
 
 
 class NudeDetectorCache(SingletonBase, SharedModelKeyMixin):
@@ -40,6 +40,11 @@ nude_detector_cache = NudeDetectorCache()
 
 
 class NSFWDetectedError(Exception):
+    pass
+
+
+
+class AbuseDetector(object):
     pass
 
 

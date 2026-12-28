@@ -2,18 +2,18 @@
 
 ## Prompt extraction
 
-Use `PromptExtractor` from `scripts/filtering/prompt_extractor.py` in the
+Use `PromptExtractor` from `faceswapx.filtering.prompts` in the
 filtering pipeline. It opens the PNG and reads WebUI `parameters` or a ComfyUI
-`prompt` or `workflow` graph.
+`prompt` or `workflow` graph. The script under `scripts/filtering/` remains as
+a compatibility entry point and can still be run directly.
 
 ```python
-from scripts.filtering.prompt_extractor import PromptExtractor
+from faceswapx.filtering.prompts import PromptExtractor
 
 result = PromptExtractor().extract("path/to/image.png")
 ```
 
-For a quick manual test, set `TEST_IMAGE_PATH` at the bottom of
-`prompt_extractor.py` and run the file.
+For a quick manual test, run the compatibility script:
 
 ```sh
 python scripts/filtering/prompt_extractor.py

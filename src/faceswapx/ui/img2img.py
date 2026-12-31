@@ -61,7 +61,7 @@ def operate(source_image: Image.Image, target_image: Image.Image, **kwargs) -> I
             "FACE_SWAPPER": face_swapper,
             "FACE_MASKER": face_masker,
             "FACE_RESTORER": face_restorer,
-            "DISABLE_NSFW": _env_bool("FACESWAPX_DISABLE_NSFW", True),
+            "BLOCK_NSFW": _env_bool("FACESWAPX_BLOCK_NSFW", True),
         }
     )
 

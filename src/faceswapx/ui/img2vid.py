@@ -74,7 +74,7 @@ def operate(
         'DEVICE': device,
         "FACE_SWAPPER": face_swapper,
         "FACE_MASKER": face_masker,
-        "DISABLE_NSFW": os.environ.get("FACESWAPX_DISABLE_NSFW", True)
+        "BLOCK_NSFW": os.environ.get("FACESWAPX_BLOCK_NSFW", True)
     })
 
     # Logic

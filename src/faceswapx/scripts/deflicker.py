@@ -371,7 +371,7 @@ def main():
     settings.configure(**{
         'DEVICE': 'CUDA',
         "FACE_MASKER": FaceMasker.bisenet,
-        "DISABLE_NSFW": False
+        "BLOCK_NSFW": True
     })
 
     face_detection_options = DetectionOptions(

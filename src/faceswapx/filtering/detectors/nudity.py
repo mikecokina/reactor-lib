@@ -43,10 +43,10 @@ class NSFWDetectedError(Exception):
     pass
 
 
-def is_nsfw(image: np.ndarray, threshold: float = 0.8) -> bool:
-    if not settings.DISABLE_NSFW:
-        return False
-
+def is_nude(
+        image: np.ndarray,
+        threshold: float = 0.8
+) -> bool:
     detector = nude_detector_cache.get_model()
 
     # NudeDetector can return detections of explicit sexual content
@@ -69,6 +69,6 @@ __all__ = [
     "NSFWDetectedError",
     "NSFW_LABELS",
     "NudeDetectorCache",
-    "is_nsfw",
+    "is_nude",
     "nude_detector_cache",
 ]

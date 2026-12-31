@@ -32,3 +32,9 @@ Detection order (first hit wins) in `check_text` / `classify`:
 class MetadataTextRule(object):
     """Applies text-based abuse rules to standard ComfyUI/WebUI flow metadata."""
     pass
+
+
+
+def is_abusive(*args, **kwargs) -> bool:
+    """Implement properly"""
+    return False

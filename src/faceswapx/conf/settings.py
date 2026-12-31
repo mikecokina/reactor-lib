@@ -99,10 +99,36 @@ class FaceRestorer(Enum):
     gfpgan = "gfpgan"
 
 
+class ImageSafetyVariant(Enum):
+    xs = "xs"
+    s = "s"
+
+
 @dataclass
 class ModelOptions:
     filename: str
     url: str
+
+
+class ImageSafetyModels:
+    _config = {
+        ImageSafetyVariant.xs.value: ModelOptions(
+            filename="image-safety-classifier-xs.onnx",
+            url="https://huggingface.co/OwenElliott/image-safety-classifier-xs/resolve/main/"
+                "onnx/image-safety-classifier-xs.onnx",
+        ),
+        ImageSafetyVariant.s.value: ModelOptions(
+            filename="image-safety-classifier-s.onnx",
+            url="https://huggingface.co/OwenElliott/image-safety-classifier-s/resolve/main/"
+                "onnx/image-safety-classifier-s.onnx",
+        ),
+    }
+
+    @classmethod
+    def get_config(cls, variant: ImageSafetyVariant) -> ModelOptions:
+        if variant.value in cls._config:
+            return cls._config[variant.value]
+        raise AttributeError(f"No such image safety model variant: {variant.value}")
 
 
 class FaceMaskModels:
@@ -238,7 +264,7 @@ class FaceRestorationModels:
 
 
 class _Const:
-    DISABLE_NSFW = True
+    BLOCK_NSFW = True
     FACE_MASKER = FaceMasker.bisenet
     HAIR_MASKER = HairMasker.bisenet
     FACE_SWAPPER = FaceSwapper.inswapper_128
@@ -247,6 +273,12 @@ class _Const:
     FACE_SWAPPER_MODEL_DOWNLOAD_NAME: str = _default_model.filename
     FACE_SWAPPER_MODEL_URL: str = _default_model.url
     FACE_RESTORER = FaceRestorer.codeformer
+
+    IMAGE_SAFETY_VARIANT = ImageSafetyVariant.s
+    _default_safety_model = ImageSafetyModels.get_config(ImageSafetyVariant.s)
+
+    IMAGE_SAFETY_MODEL_DOWNLOAD_NAME: str = _default_safety_model.filename
+    IMAGE_SAFETY_MODEL_URL: str = _default_safety_model.url
 
     COLORS = [
         (255, 0, 0),
@@ -282,6 +314,7 @@ class DefaultSettings:
     SWINIR_MODEL_DIR: str = os.path.join(MODELS_PATH, "swinir")
     BIREFNET_MODEL_DIR: str = os.path.join(MODELS_PATH, "birefnet")
     U2NET_MODEL_DIR: str = os.path.join(MODELS_PATH, "u2net")
+    IMAGE_SAFETY_MODEL_DIR: str = os.path.join(MODELS_PATH, "image_safety")
 
     PROVIDERS = ["CPUExecutionProvider"]
 
@@ -313,6 +346,11 @@ class Settings(_Const, DefaultSettings):
             "NO_HALF": cls.NO_HALF,
             "PROVIDERS": cls.PROVIDERS,
             "CPU_OFFLOAD": cls.CPU_OFFLOAD,
+            "BLOCK_NSFW": cls.BLOCK_NSFW,
+            "IMAGE_SAFETY_VARIANT": cls.IMAGE_SAFETY_VARIANT.value
+            if isinstance(cls.IMAGE_SAFETY_VARIANT, ImageSafetyVariant)
+            else str(cls.IMAGE_SAFETY_VARIANT),
+            "IMAGE_SAFETY_MODEL_DIR": cls.IMAGE_SAFETY_MODEL_DIR,
         }
 
     @staticmethod
@@ -349,6 +387,7 @@ class Settings(_Const, DefaultSettings):
                 cls.U2NET_MODEL_DIR = os.path.join(cls.MODELS_PATH, "u2net")
                 cls.SWINIR_MODEL_DIR: str = os.path.join(cls.MODELS_PATH, "swinir")
                 cls.REALESRGAN_MODEL_DIR: str = os.path.join(cls.MODELS_PATH, "realesrgan")
+                cls.IMAGE_SAFETY_MODEL_DIR = os.path.join(cls.MODELS_PATH, "image_safety")
 
             if key == "FACE_SWAPPER":
                 if not isinstance(value, FaceSwapper):
@@ -362,6 +401,16 @@ class Settings(_Const, DefaultSettings):
                 if not isinstance(value, FaceRestorer):
                     raise ValueError("FACE_RESTORER value have to be a value of FaceRestorer enum")
                 cls.FACE_RESTORER = value
+
+            if key == "IMAGE_SAFETY_VARIANT":
+                if isinstance(value, str):
+                    value = ImageSafetyVariant(value)
+                if not isinstance(value, ImageSafetyVariant):
+                    raise ValueError("IMAGE_SAFETY_VARIANT value have to be a value of ImageSafetyVariant enum")
+                cls.IMAGE_SAFETY_VARIANT = value
+                model_config: ModelOptions = ImageSafetyModels.get_config(value)
+                cls.IMAGE_SAFETY_MODEL_DOWNLOAD_NAME = model_config.filename
+                cls.IMAGE_SAFETY_MODEL_URL = model_config.url
 
     @property
     def device(self):
